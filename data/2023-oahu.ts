@@ -1,9 +1,10 @@
 import type { Trip } from "./types";
 
 const trip: Trip = {
-  slug: "2023-oahu",
+  slug: "2022-oahu",
   title: "Oahu",
-  year: 2023,
+  year: 2022,
+  departureFrom: "San Diego",
   // Full island of Oahu with surrounding Pacific
   bounds: [
     [-158.6, 21.0],
@@ -43,31 +44,31 @@ const trip: Trip = {
   legs: [
     {
       number: 1,
-      from: "Washington DC",
+      from: "San Diego",
       to: "Waikiki",
       mode: "flight",
-      date: "2023",
+      date: "2022",
     },
     {
       number: 2,
       from: "Waikiki",
       to: "Hale'iwa",
       mode: "car",
-      date: "2023",
+      date: "2022",
     },
     {
       number: 3,
       from: "Hale'iwa",
       to: "Waimea Bay",
       mode: "car",
-      date: "2023",
+      date: "2022",
     },
     {
       number: 4,
       from: "Waimea Bay",
       to: "Kailua",
       mode: "car",
-      date: "2023",
+      date: "2022",
     },
   ],
 };

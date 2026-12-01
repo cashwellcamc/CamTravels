@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  background: var(--map-ocean);
+}
+
 /* Map SVG theming via CSS variables so light/dark work without JS */
 :root {
   --map-ocean: #d4e5f7;

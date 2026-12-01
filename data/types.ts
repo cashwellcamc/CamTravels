@@ -1,4 +1,4 @@
-export type TransportMode = "flight" | "bus" | "train" | "ferry" | "car";
+export type TransportMode = "flight" | "bus" | "train" | "ferry" | "car" | "cruise";
 
 export interface Stop {
   name: string;
@@ -23,6 +23,7 @@ export interface Trip {
   slug: string;
   title: string;
   year: number;
+  departureFrom?: string; // departure airport/city label shown in ledger, e.g. "JFK", "Dulles"
   bounds: [[number, number], [number, number]]; // [[minLon, minLat], [maxLon, maxLat]]
   stops: Stop[];
   legs: Leg[];

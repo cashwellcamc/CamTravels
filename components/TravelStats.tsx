@@ -122,7 +122,7 @@ export default function TravelStats({ trips }: { trips: Trip[] }) {
           value={countries}
           total={WORLD_COUNTRIES}
           label="Countries"
-          color="#D85A30"
+          color="#10B981"
         />
         <DonutChart
           value={destinations}

@@ -37,11 +37,13 @@ export default async function TripPage({ params }: Props) {
     legend.push({ label: "Bus / Train / Ferry", color: "#1D9E75" });
   if (modes.has("car"))
     legend.push({ label: "Drive", color: "#6366F1" });
+  if (modes.has("cruise"))
+    legend.push({ label: "Cruise", color: "#0EA5E9" });
   if (hasUpcoming)
     legend.push({ label: "Upcoming", color: "#888780", dash: "4 4" });
 
   return (
-    <div>
+    <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="mb-6">
         <div className="text-xs font-semibold text-gray-400 dark:text-gray-500 mb-1">
           {trip.year}

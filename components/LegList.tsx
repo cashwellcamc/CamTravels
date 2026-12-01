@@ -6,6 +6,7 @@ const MODE_LABEL: Record<TransportMode, string> = {
   train: "Train",
   ferry: "Ferry",
   car: "Drive",
+  cruise: "Cruise",
 };
 
 const MODE_COLOR: Record<TransportMode, string> = {
@@ -14,6 +15,7 @@ const MODE_COLOR: Record<TransportMode, string> = {
   train: "#1D9E75",
   ferry: "#1D9E75",
   car: "#6366F1",
+  cruise: "#0EA5E9",
 };
 
 function badgeStyle(leg: Leg): React.CSSProperties {

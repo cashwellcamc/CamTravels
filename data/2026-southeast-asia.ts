@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2026-southeast-asia",
   title: "Southeast Asia",
   year: 2026,
+  departureFrom: "Dulles",
   bounds: [
     [95.6, 0.7],
     [111.2, 23.6],
@@ -20,7 +21,7 @@ const trip: Trip = {
   legs: [
     {
       number: 1,
-      from: "Washington DC",
+      from: "Dulles",
       to: "Ho Chi Minh City",
       mode: "flight",
       date: "Sep 3",

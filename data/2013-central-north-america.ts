@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2013-central-north-america",
   title: "Central & North America",
   year: 2013,
+  departureFrom: "NYC",
   bounds: [
     [-122.0, 7.0],
     [-73.0, 36.5],
@@ -55,7 +56,7 @@ const trip: Trip = {
   legs: [
     {
       number: 1,
-      from: "Washington DC",
+      from: "NYC",
       to: "Panama City",
       mode: "flight",
       date: "2013",

@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2017-puerto-rico",
   title: "Puerto Rico",
   year: 2017,
+  departureFrom: "NYC",
   // Shows the full island with surrounding Caribbean context
   bounds: [
     [-68.0, 17.5],
@@ -28,7 +29,7 @@ const trip: Trip = {
   legs: [
     {
       number: 1,
-      from: "Washington DC",
+      from: "NYC",
       to: "Aguadilla",
       mode: "flight",
       date: "2017",

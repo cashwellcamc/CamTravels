@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2016-southeast-asia",
   title: "Southeast Asia",
   year: 2016,
+  departureFrom: "NYC",
   // Covers southern Thailand + Bali
   bounds: [
     [97.0, -10.5],
@@ -70,7 +71,7 @@ const trip: Trip = {
   legs: [
     {
       number: 1,
-      from: "Washington DC",
+      from: "NYC",
       to: "Bangkok",
       mode: "flight",
       date: "2016",

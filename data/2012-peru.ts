@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2012-peru",
   title: "Peru",
   year: 2012,
+  departureFrom: "NYC",
   // Lima coast to Machu Picchu region
   bounds: [
     [-78.0, -14.5],
@@ -44,7 +45,7 @@ const trip: Trip = {
   legs: [
     {
       number: 1,
-      from: "Washington DC",
+      from: "NYC",
       to: "Miraflores",
       mode: "flight",
       date: "2012",

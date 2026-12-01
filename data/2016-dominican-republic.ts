@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2016-dominican-republic",
   title: "Dominican Republic",
   year: 2016,
+  departureFrom: "NYC",
   // North coast focus with enough DR context around it
   bounds: [
     [-72.0, 18.0],
@@ -35,7 +36,7 @@ const trip: Trip = {
   legs: [
     {
       number: 1,
-      from: "Washington DC",
+      from: "NYC",
       to: "Cabarete",
       mode: "flight",
       date: "2016",

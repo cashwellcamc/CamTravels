@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2018-colombia",
   title: "Colombia",
   year: 2018,
+  departureFrom: "DC",
   // Antioquia region: Medellín, El Peñón, Guatapé
   bounds: [
     [-76.0, 5.5],

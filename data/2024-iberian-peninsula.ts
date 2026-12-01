@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2024-iberian-peninsula",
   title: "Iberian Peninsula",
   year: 2024,
+  departureFrom: "San Diego",
   // Bounds fill the portrait viewport with the full peninsula for context
   bounds: [
     [-10.5, 35.5],
@@ -35,7 +36,7 @@ const trip: Trip = {
   legs: [
     {
       number: 1,
-      from: "Washington DC",
+      from: "San Diego",
       to: "Barcelona",
       mode: "flight",
       date: "2024",
