@@ -54,7 +54,7 @@ export default function HomePage() {
           onClick={() => setShowStats(false)}
         >
           <div
-            className="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-8 mx-4 max-w-sm w-full"
+            className="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-6 mx-4 max-w-lg w-full max-h-[90svh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button

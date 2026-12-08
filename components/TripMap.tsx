@@ -45,8 +45,9 @@ function appendEl(parent: Element, tag: string, attrs: Record<string, string>): 
 
 export default function TripMap({ trip, width = 430, height = 640 }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
-  const gRef  = useRef<SVGGElement | null>(null);
-  const xf    = useRef<XForm>({ x: 0, y: 0, k: 1 });
+  const gRef   = useRef<SVGGElement | null>(null);
+  const xf     = useRef<XForm>({ x: 0, y: 0, k: 1 });
+  const cityDotRefs = useRef<SVGCircleElement[]>([]);
 
   // ── transform helpers ──────────────────────────────────────────────────────
 
@@ -54,6 +55,10 @@ export default function TripMap({ trip, width = 430, height = 640 }: Props) {
     if (!gRef.current) return;
     const { x, y, k } = xf.current;
     gRef.current.setAttribute("transform", `translate(${x},${y}) scale(${k})`);
+    for (const dot of cityDotRefs.current) {
+      dot.setAttribute("r", String(4 / k));
+      dot.style.strokeWidth = String(1.5 / k);
+    }
   }, []);
 
   const zoomAt = useCallback((factor: number, cx: number, cy: number) => {
@@ -83,10 +88,13 @@ export default function TripMap({ trip, width = 430, height = 640 }: Props) {
     let lx = 0, ly = 0;
     let pinchDist0 = 0, pinchK0 = 1;
 
-    // Convert client coords → SVG viewBox coords
+    // Convert client coords → SVG viewBox coords (preserveAspectRatio meet letterboxing)
     const toSvg = (cx: number, cy: number): [number, number] => {
       const r = svg.getBoundingClientRect();
-      return [(cx - r.left) * (width / r.width), (cy - r.top) * (height / r.height)];
+      const scale = Math.min(r.width / width, r.height / height);
+      const offX = (r.width  - width  * scale) / 2;
+      const offY = (r.height - height * scale) / 2;
+      return [(cx - r.left - offX) / scale, (cy - r.top - offY) / scale];
     };
 
     const onWheel = (e: WheelEvent) => {
@@ -146,10 +154,17 @@ export default function TripMap({ trip, width = 430, height = 640 }: Props) {
     };
     const onTouchEnd = () => { dragging = false; };
 
+    const onDblClick = (e: MouseEvent) => {
+      e.preventDefault();
+      const [mx, my] = toSvg(e.clientX, e.clientY);
+      zoomAt(2, mx, my);
+    };
+
     svg.addEventListener("wheel", onWheel, { passive: false });
     svg.addEventListener("mousedown", onMouseDown);
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", onMouseUp);
+    svg.addEventListener("dblclick", onDblClick);
     svg.addEventListener("touchstart", onTouchStart, { passive: true });
     svg.addEventListener("touchmove", onTouchMove, { passive: false });
     svg.addEventListener("touchend", onTouchEnd);
@@ -160,6 +175,7 @@ export default function TripMap({ trip, width = 430, height = 640 }: Props) {
       svg.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseup", onMouseUp);
+      svg.removeEventListener("dblclick", onDblClick);
       svg.removeEventListener("touchstart", onTouchStart);
       svg.removeEventListener("touchmove", onTouchMove);
       svg.removeEventListener("touchend", onTouchEnd);
@@ -173,6 +189,7 @@ export default function TripMap({ trip, width = 430, height = 640 }: Props) {
     if (!svg) return;
 
     xf.current = { x: 0, y: 0, k: 1 };
+    cityDotRefs.current = [];
 
     const draw = async () => {
       const topo = (await fetch(
@@ -292,17 +309,20 @@ export default function TripMap({ trip, width = 430, height = 640 }: Props) {
         if (!px) return;
         const [dx, dy] = stop.labelOffset ?? [8, 4];
         const anchor   = stop.labelAnchor  ?? "start";
-        appendEl(g, "circle", { cx: String(px[0]), cy: String(px[1]), r: "4", class: "map-city-dot" });
+        const dot = appendEl(g, "circle", { cx: String(px[0]), cy: String(px[1]), r: "4", class: "map-city-dot" }) as SVGCircleElement;
+        cityDotRefs.current.push(dot);
         const lbl = appendEl(g, "text", {
           x: String(px[0] + dx), y: String(px[1] + dy),
           "font-size": "11", "font-weight": "700", "text-anchor": anchor, class: "map-label",
         });
         lbl.textContent = stop.name;
       });
+
+      applyXf();
     };
 
     draw();
-  }, [trip, width, height]);
+  }, [trip, width, height, applyXf]);
 
   // ── render ─────────────────────────────────────────────────────────────────
 
@@ -322,11 +342,11 @@ export default function TripMap({ trip, width = 430, height = 640 }: Props) {
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className="rounded-xl overflow-hidden w-full h-auto [touch-action:none]"
+        className="rounded-xl overflow-hidden w-full h-auto max-h-[80vh] [touch-action:none]"
       />
-      <div className="absolute bottom-3 right-3 flex flex-col gap-1">
-        <button onClick={() => zoomCenter(1.5)}  className={btn} aria-label="Zoom in">+</button>
-        <button onClick={resetXf}                className={btn} aria-label="Reset">↺</button>
+      <div className="absolute top-3 right-3 flex flex-col gap-1 z-10">
+        <button onClick={() => zoomCenter(1.5)}   className={btn} aria-label="Zoom in">+</button>
+        <button onClick={resetXf}                 className={btn} aria-label="Reset">↺</button>
         <button onClick={() => zoomCenter(1/1.5)} className={btn} aria-label="Zoom out">−</button>
       </div>
     </div>

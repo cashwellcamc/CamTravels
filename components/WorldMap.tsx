@@ -24,6 +24,8 @@ interface DotEntry {
   dot: SVGCircleElement;
   country: string;
   isLived?: boolean;
+  baseR: number;
+  baseGlowR: number;
 }
 
 interface LivedLocation {
@@ -94,11 +96,26 @@ export default function WorldMap({ selectedCountry = null, className }: Props) {
   const router = useRouter();
   const stopEntries = useRef(buildStopIndex());
   const dotRefs = useRef<DotEntry[]>([]);
+  const selectedCountryRef = useRef<string | null>(null);
 
   const applyXf = useCallback(() => {
     if (!gRef.current) return;
     const { x, y, k } = xf.current;
     gRef.current.setAttribute("transform", `translate(${x},${y}) scale(${k})`);
+
+    const sel = selectedCountryRef.current;
+    for (const { glow, dot, country, isLived, baseR, baseGlowR } of dotRefs.current) {
+      const isSelected = !!sel && country === sel;
+      const isDimmed   = !!sel && country !== sel;
+      const dotR    = isSelected ? (isLived ? 7 : 6.5) : baseR;
+      const glowR   = isSelected ? (isLived ? 13 : 12) : baseGlowR;
+      const glowOp  = isSelected ? "0.45" : (isDimmed ? "0.04" : (isLived ? "0.25" : "0.22"));
+      dot.setAttribute("r", String(dotR / k));
+      dot.setAttribute("stroke-width", String(1.5 / k));
+      dot.setAttribute("opacity", isDimmed ? "0.12" : "1");
+      glow.setAttribute("r", String(glowR / k));
+      glow.setAttribute("opacity", glowOp);
+    }
   }, []);
 
   const zoomAt = useCallback(
@@ -232,10 +249,18 @@ export default function WorldMap({ selectedCountry = null, className }: Props) {
       });
     };
 
+    const onDblClick = (e: MouseEvent) => {
+      e.preventDefault();
+      if (wasDrag.current) return;
+      const [mx, my] = toSvg(e.clientX, e.clientY);
+      zoomAt(2, mx, my);
+    };
+
     svg.addEventListener("wheel", onWheel, { passive: false });
     svg.addEventListener("mousedown", onMouseDown);
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", onMouseUp);
+    svg.addEventListener("dblclick", onDblClick);
     svg.addEventListener("touchstart", onTouchStart, { passive: true });
     svg.addEventListener("touchmove", onTouchMove, { passive: false });
     svg.addEventListener("touchend", onTouchEnd);
@@ -246,6 +271,7 @@ export default function WorldMap({ selectedCountry = null, className }: Props) {
       svg.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseup", onMouseUp);
+      svg.removeEventListener("dblclick", onDblClick);
       svg.removeEventListener("touchstart", onTouchStart);
       svg.removeEventListener("touchmove", onTouchMove);
       svg.removeEventListener("touchend", onTouchEnd);
@@ -317,7 +343,7 @@ export default function WorldMap({ selectedCountry = null, className }: Props) {
           style: "cursor: pointer;",
         }) as SVGCircleElement;
 
-        dotRefs.current.push({ glow, dot, country: entry.country });
+        dotRefs.current.push({ glow, dot, country: entry.country, baseR: 4.5, baseGlowR: 8 });
 
         dot.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -369,7 +395,7 @@ export default function WorldMap({ selectedCountry = null, className }: Props) {
           style: "cursor: default;",
         }) as SVGCircleElement;
 
-        dotRefs.current.push({ glow, dot, country: loc.country, isLived: true });
+        dotRefs.current.push({ glow, dot, country: loc.country, isLived: true, baseR: 5, baseGlowR: 9 });
 
         dot.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -388,35 +414,17 @@ export default function WorldMap({ selectedCountry = null, className }: Props) {
           setPopup({ cssX, cssY, entry: { name: loc.name, country: loc.country, coords: loc.coords, trips: [] } });
         });
       });
+      applyXf();
     };
 
     draw();
-  }, [router]);
+  }, [router, applyXf]);
 
-  // Highlight/dim stops based on selected country
+  // Sync selected country into ref and re-apply transform (handles counter-scaling + highlight)
   useEffect(() => {
-    for (const { glow, dot, country, isLived } of dotRefs.current) {
-      const baseR = isLived ? "5" : "4.5";
-      const baseGlowR = isLived ? "9" : "8";
-      const baseGlowOpacity = isLived ? "0.25" : "0.22";
-      if (!selectedCountry) {
-        dot.setAttribute("r", baseR);
-        dot.setAttribute("opacity", "1");
-        glow.setAttribute("r", baseGlowR);
-        glow.setAttribute("opacity", baseGlowOpacity);
-      } else if (country === selectedCountry) {
-        dot.setAttribute("r", isLived ? "7" : "6.5");
-        dot.setAttribute("opacity", "1");
-        glow.setAttribute("r", isLived ? "13" : "12");
-        glow.setAttribute("opacity", "0.45");
-      } else {
-        dot.setAttribute("r", baseR);
-        dot.setAttribute("opacity", "0.12");
-        glow.setAttribute("r", baseGlowR);
-        glow.setAttribute("opacity", "0.04");
-      }
-    }
-  }, [selectedCountry]);
+    selectedCountryRef.current = selectedCountry ?? null;
+    applyXf();
+  }, [selectedCountry, applyXf]);
 
   const btn = [
     "w-7 h-7 rounded-lg flex items-center justify-center",
