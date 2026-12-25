@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2007-bulgaria-turkey",
   title: "Bulgaria & Turkey",
   year: 2007,
+  departureFrom: "DC",
   // Balkans to Bosphorus
   bounds: [
     [20.0, 40.0],

@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2023-riviera-maya",
   title: "Playa del Carmen & Tulum",
   year: 2023,
+  departureFrom: "San Diego",
   bounds: [
     [-87.6, 19.9],
     [-86.7, 21.2],

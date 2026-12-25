@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2025-chicago-montreal-quebec",
   title: "Chicago & Québec",
   year: 2025,
+  departureFrom: "Richmond",
   // Great Lakes to St. Lawrence
   bounds: [
     [-91.0, 41.0],

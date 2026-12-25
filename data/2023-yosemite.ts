@@ -19,6 +19,13 @@ const trip: Trip = {
       labelAnchor: "start",
     },
     {
+      name: "Fresno",
+      country: "United States",
+      coords: [-119.772, 36.737],
+      labelOffset: [10, -8],
+      labelAnchor: "start",
+    },
+    {
       name: "Yosemite",
       country: "United States",
       coords: [-119.538, 37.746],
@@ -30,13 +37,27 @@ const trip: Trip = {
     {
       number: 1,
       from: "Point Loma",
-      to: "Yosemite",
+      to: "Fresno",
       mode: "car",
       date: "2023",
     },
     {
       number: 2,
+      from: "Fresno",
+      to: "Yosemite",
+      mode: "car",
+      date: "2023",
+    },
+    {
+      number: 3,
       from: "Yosemite",
+      to: "Fresno",
+      mode: "car",
+      date: "2023",
+    },
+    {
+      number: 4,
+      from: "Fresno",
       to: "Point Loma",
       mode: "car",
       date: "2023",

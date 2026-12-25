@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2009-winnipeg",
   title: "Winnipeg",
   year: 2009,
+  departureFrom: "DC",
   bounds: [
     [-98.5, 44.0],
     [-91.5, 51.0],

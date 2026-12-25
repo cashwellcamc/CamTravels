@@ -4,7 +4,7 @@ const trip: Trip = {
   slug: "2017-oaxaca-coast",
   title: "Oaxaca Coast",
   year: 2017,
-  departureFrom: "NYC",
+  departureFrom: "DC",
   // Oaxacan Pacific coast
   bounds: [
     [-98.0, 15.0],

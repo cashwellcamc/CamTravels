@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2017-nicaragua",
   title: "Nicaragua",
   year: 2017,
+  departureFrom: "DC",
   // Southwest Nicaragua / Pacific coast
   bounds: [
     [-87.5, 10.0],

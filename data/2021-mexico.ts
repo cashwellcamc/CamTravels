@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2021-mexico",
   title: "Mexico '21",
   year: 2021,
+  departureFrom: "DC",
   // Pacific coast to central plateau
   bounds: [
     [-107.0, 18.5],

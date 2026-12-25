@@ -25,11 +25,21 @@ import costaRica2018 from "./2018-costa-rica";
 import bostonMontreal2018 from "./2018-boston-montreal";
 import mexico2015 from "./2015-mexico";
 import paris2019 from "./2019-paris";
+import deerfieldBeach2025 from "./2025-deerfield-beach";
+import nycMiami2015 from "./2015-nyc-miami";
+import pompanoBeach2026 from "./2026-pompano-beach";
+import richmondPhilly2025 from "./2025-richmond-philly";
+import richmondPhilly2011 from "./2011-richmond-philly";
+import roadTripSdRichmond2025 from "./2025-road-trip-sd-richmond";
 
 // Add new trips here — they'll automatically appear on the index page
 export const trips: Trip[] = [
   southeastAsia2026,
+  pompanoBeach2026,
   chicagoMontrealQuebec2025,
+  deerfieldBeach2025,
+  richmondPhilly2025,
+  roadTripSdRichmond2025,
   iberianPeninsula2024,
   rivieraMaya2023,
   sanFrancisco2023,
@@ -44,6 +54,7 @@ export const trips: Trip[] = [
   bostonMontreal2018,
   southeastAsia2016,
   dominicanRepublic2016,
+  nycMiami2015,
   mexico2015,
   nicaragua2017,
   oaxacoCoast2017,
@@ -51,6 +62,7 @@ export const trips: Trip[] = [
   centralNorthAmerica2013,
   peru2012,
   costaRica2012,
+  richmondPhilly2011,
   grandCayman2008,
   winnipeg2009,
   bulgariaTurkey2007,

@@ -336,15 +336,13 @@ export default function TripMap({ trip, width = 430, height = 640 }: Props) {
   ].join(" ");
 
   return (
-    <div className="relative select-none">
+    <div className="relative select-none w-full h-full">
       <svg
         ref={svgRef}
-        width={width}
-        height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className="rounded-xl overflow-hidden w-full h-auto max-h-[80vh] [touch-action:none]"
+        className="w-full h-full block rounded-xl overflow-hidden [touch-action:none]"
       />
-      <div className="absolute top-3 right-3 flex flex-col gap-1 z-10">
+      <div className="absolute bottom-3 right-3 flex flex-col gap-1 z-10">
         <button onClick={() => zoomCenter(1.5)}   className={btn} aria-label="Zoom in">+</button>
         <button onClick={resetXf}                 className={btn} aria-label="Reset">↺</button>
         <button onClick={() => zoomCenter(1/1.5)} className={btn} aria-label="Zoom out">−</button>

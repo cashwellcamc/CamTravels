@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2008-grand-cayman",
   title: "Grand Cayman",
   year: 2008,
+  departureFrom: "DC",
   bounds: [
     [-82.0, 19.0],
     [-79.5, 26.5],

@@ -6,8 +6,6 @@ html,
 body {
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  height: 100%;
   background: var(--map-ocean);
 }
 
@@ -16,6 +14,7 @@ body {
   --map-ocean: #d4e5f7;
   --map-land: #e8e0d8;
   --map-border: #c8bfb0;
+  --map-state-border: #b0a090;
   --map-city-dot: #1a1a1a;
   --map-label: #1a1a1a;
   --map-label-muted: #666;
@@ -25,6 +24,7 @@ body {
   --map-ocean: #1a2535;
   --map-land: #2c3340;
   --map-border: #3d4555;
+  --map-state-border: #55667a;
   --map-city-dot: #f0ede8;
   --map-label: #f0ede8;
   --map-label-muted: #aaa;
@@ -37,6 +37,12 @@ body {
 .map-land {
   fill: var(--map-land);
   stroke: var(--map-border);
+  stroke-width: 0.5;
+}
+
+.map-state-border {
+  fill: none;
+  stroke: var(--map-state-border);
   stroke-width: 0.5;
 }
 

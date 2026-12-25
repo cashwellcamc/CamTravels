@@ -5,6 +5,7 @@ const trip: Trip = {
   title: "Southeast Asia",
   year: 2026,
   departureFrom: "Dulles",
+  departureVia: [[140.386, 35.765]],  // Tokyo Narita — ANA polar route via Canada/Alaska/Japan
   bounds: [
     [95.6, 0.7],
     [111.2, 23.6],
@@ -82,7 +83,6 @@ const trip: Trip = {
       to: "Kuala Lumpur",
       mode: "flight",
       date: "Dec 1",
-      upcoming: true,
     },
   ],
 };

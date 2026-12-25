@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2018-western-europe",
   title: "Europe",
   year: 2018,
+  departureFrom: "DC",
   // Extended to include Iceland in the upper-left
   bounds: [
     [-23.0, 48.5],
@@ -46,6 +47,7 @@ const trip: Trip = {
       to: "Reykjavik",
       mode: "flight",
       date: "2018",
+      carrier: "Icelandair",
     },
     {
       number: 2,

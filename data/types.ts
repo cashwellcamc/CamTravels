@@ -23,7 +23,8 @@ export interface Trip {
   slug: string;
   title: string;
   year: number;
-  departureFrom?: string; // departure airport/city label shown in ledger, e.g. "JFK", "Dulles"
+  departureFrom?: string;              // departure city label, e.g. "JFK", "Dulles"
+  departureVia?: [number, number][];  // intermediate [lon, lat] waypoints on the departure route
   bounds: [[number, number], [number, number]]; // [[minLon, minLat], [maxLon, maxLat]]
   stops: Stop[];
   legs: Leg[];

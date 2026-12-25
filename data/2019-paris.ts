@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2019-paris",
   title: "Paris",
   year: 2019,
+  departureFrom: "NYC",
   bounds: [
     [0.5, 47.5],
     [4.5, 50.0],

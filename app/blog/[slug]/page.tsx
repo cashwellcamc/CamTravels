@@ -27,7 +27,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <article className="max-w-2xl mx-auto px-4 pt-8">
+    <article className="max-w-4xl mx-auto px-8 pt-16 pb-16">
       {post.publishedAt && (
         <div className="text-xs text-gray-400 dark:text-gray-500 mb-2">
           {new Date(post.publishedAt).toLocaleDateString("en-US", {

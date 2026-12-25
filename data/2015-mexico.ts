@@ -4,6 +4,7 @@ const trip: Trip = {
   slug: "2015-mexico",
   title: "Mexico",
   year: 2015,
+  departureFrom: "NYC",
   // Oaxaca state — central valley to Pacific coast
   bounds: [
     [-98.5, 15.0],

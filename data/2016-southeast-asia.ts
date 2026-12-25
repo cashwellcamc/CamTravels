@@ -5,6 +5,7 @@ const trip: Trip = {
   title: "Southeast Asia",
   year: 2016,
   departureFrom: "NYC",
+  departureVia: [[77.103, 28.556]],  // Delhi — Air India NYC→DEL→BKK
   // Covers southern Thailand + Bali
   bounds: [
     [97.0, -10.5],
@@ -75,6 +76,7 @@ const trip: Trip = {
       to: "Bangkok",
       mode: "flight",
       date: "2016",
+      carrier: "Air India",
     },
     {
       number: 2,

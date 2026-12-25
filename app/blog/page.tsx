@@ -12,7 +12,7 @@ export default async function BlogPage() {
   const posts = await getAllPosts();
 
   return (
-    <div className="max-w-5xl mx-auto px-4 pt-8">
+    <div className="max-w-6xl mx-auto px-8 pt-16 pb-16">
       <h1 className="text-3xl font-bold mb-1">Blog</h1>
       <p className="text-gray-500 dark:text-gray-400 mb-10 text-sm">
         Notes from the road.
