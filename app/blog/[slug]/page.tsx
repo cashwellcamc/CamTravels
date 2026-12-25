@@ -1,17 +1,12 @@
 import { notFound } from "next/navigation";
 import { PortableText } from "@portabletext/react";
-import { getPost, getAllPosts } from "@/sanity/queries";
+import { getPost } from "@/sanity/queries";
 import type { Metadata } from "next";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  const posts = await getAllPosts();
-  return posts.map((p) => ({ slug: p.slug.current }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
