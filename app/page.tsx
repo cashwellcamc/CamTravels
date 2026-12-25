@@ -5,6 +5,7 @@ import WorldMap from "@/components/WorldMap";
 import TravelStats from "@/components/TravelStats";
 import CountryExplorer from "@/components/CountryExplorer";
 import TripPanel from "@/components/TripPanel";
+import PhotoStrip from "@/components/PhotoStrip";
 import { trips } from "@/data/index";
 import type { Trip } from "@/data/types";
 
@@ -55,14 +56,18 @@ export default function HomePage() {
 
         <TripPanel trip={selectedTrip} onClose={() => setSelectedTrip(null)} />
 
-        <button
-          onClick={() => setShowStats(true)}
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 dark:bg-gray-900/85 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-900 transition-colors"
-        >
-          World Explored
-          <span className="opacity-60">↑</span>
-        </button>
+        {!selectedTrip && (
+          <button
+            onClick={() => setShowStats(true)}
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 dark:bg-gray-900/85 backdrop-blur-sm border border-gray-200 dark:border-gray-700 shadow-sm text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-900 transition-colors"
+          >
+            World Explored
+            <span className="opacity-60">↑</span>
+          </button>
+        )}
       </div>
+
+      <PhotoStrip tripSlug={selectedTrip?.slug ?? null} />
 
       {showStats && (
         <div
