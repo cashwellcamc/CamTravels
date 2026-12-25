@@ -8,6 +8,7 @@
  *   --dry-run      Print matches without uploading anything
  *   --ai-filter    Use Claude claude-haiku-4-5-20251001 to keep only landscape/nature shots
  *   --radius <km>  GPS match radius in km (default: 75)
+ *   --year <yyyy>  Only process photos taken in this year
  *
  * Requirements:
  *   NEXT_PUBLIC_SANITY_PROJECT_ID and NEXT_PUBLIC_SANITY_DATASET in .env.local
@@ -45,9 +46,13 @@ const radiusKm = (() => {
   const i = args.indexOf("--radius");
   return i !== -1 ? parseFloat(args[i + 1]) : 75;
 })();
+const yearFilter = (() => {
+  const i = args.indexOf("--year");
+  return i !== -1 ? parseInt(args[i + 1]) : null;
+})();
 
 if (!photoDir) {
-  console.error("Usage: node scripts/ingest-photos.mjs <photo-dir> [--dry-run] [--ai-filter] [--radius 75]");
+  console.error("Usage: node scripts/ingest-photos.mjs <photo-dir> [--dry-run] [--ai-filter] [--radius 75] [--year 2026]");
   process.exit(1);
 }
 
@@ -212,6 +217,12 @@ for (let i = 0; i < files.length; i++) {
   const { latitude: lat, longitude: lon } = exif;
   const photoYear = exif.DateTimeOriginal ? new Date(exif.DateTimeOriginal).getFullYear() : null;
 
+  // Year filter
+  if (yearFilter && photoYear !== yearFilter) {
+    results.noGps.push(name + ` (year ${photoYear ?? "unknown"} ≠ ${yearFilter})`);
+    continue;
+  }
+
   // AI landscape filter
   if (aiFilter) {
     let landscape = false;
@@ -257,7 +268,7 @@ if (results.aiFiltered.length) {
 
 console.log(`\n── SUMMARY ─────────────────────────────────────────────────────`);
 console.log(`  Matched:       ${results.matched.length}`);
-console.log(`  No GPS/make:   ${results.noGps.length}`);
+console.log(`  Skipped:       ${results.noGps.length}  (no GPS, screenshot, or wrong year)`);
 console.log(`  Ambiguous:     ${results.ambiguous.length}`);
 console.log(`  No trip match: ${results.noMatch.length}`);
 if (aiFilter) console.log(`  AI filtered:   ${results.aiFiltered.length}`);
