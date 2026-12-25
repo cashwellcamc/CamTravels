@@ -19,7 +19,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (username === "Cam" && password === "TravelsCam") {
+    if (username === "Cam" && password === "Travels") {
       localStorage.setItem("cam-authed", "1");
       setAuthed(true);
     } else {
